@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#18212b">
+  <title>Pocket Journal</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <button id="menuButton" class="icon" aria-label="Entries">☰</button>
+    <div class="brand">Pocket Journal</div>
+    <button id="newButton" class="primary">＋ New</button>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar">
+      <div class="side-actions">
+        <input id="searchInput" type="search" placeholder="Search entries">
+        <button id="vaultButton">Choose vault folder</button>
+        <button id="syncButton">Write current entry to vault</button>
+        <button id="exportButton">Export backup</button>
+        <label class="buttonlike">Import backup<input id="importInput" type="file" accept="application/json" hidden></label>
+      </div>
+      <div id="vaultStatus" class="status">Local browser storage</div>
+      <div id="entryList"></div>
+    </aside>
+
+    <main>
+      <section class="editor-card">
+        <input id="titleInput" class="title" placeholder="Entry title">
+        <div class="meta-row">
+          <input id="dateInput" type="datetime-local">
+          <span id="saveStatus">Saved</span>
+        </div>
+
+        <div class="toolbar" aria-label="Markdown toolbar">
+          <button data-insert="**|**">Bold</button>
+          <button data-insert="- [ ] |">Task</button>
+          <button data-insert="## |">Heading</button>
+          <button data-insert="- |">List</button>
+          <button data-insert="[|](https://)">Link</button>
+        </div>
+
+        <div class="tabs">
+          <button id="editTab" class="active">Edit</button>
+          <button id="previewTab">Preview</button>
+        </div>
+
+        <textarea id="bodyInput" spellcheck="true" placeholder="# Journal entry\n\n- [ ] Something to do\n\nUse your Android keyboard microphone for voice dictation."></textarea>
+        <article id="preview" class="markdown hidden"></article>
+
+        <section class="attachments">
+          <div class="attachment-actions">
+            <label class="buttonlike">Attach file<input id="fileInput" type="file" accept="image/*,audio/*" multiple hidden></label>
+            <button id="recordButton">● Record audio</button>
+          </div>
+          <div id="attachmentList"></div>
+        </section>
+
+        <div class="danger-zone">
+          <button id="deleteButton">Delete entry</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <template id="entryTemplate">
+    <button class="entry-item">
+      <strong></strong>
+      <small></small>
+      <span></span>
+    </button>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
